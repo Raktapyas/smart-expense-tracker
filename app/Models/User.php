@@ -32,6 +32,13 @@ class User extends Authenticatable
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::deleting(function (User $user): void {
+            $user->tokens()->delete();
+        });
+    }
+
     public function accounts(): HasMany
     {
         return $this->hasMany(Account::class);

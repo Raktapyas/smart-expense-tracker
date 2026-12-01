@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\InsightController;
+use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\RecurringTransactionController;
 use App\Http\Controllers\Api\V1\RuleController;
 use App\Http\Controllers\Api\V1\TransactionController;
@@ -19,6 +20,9 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('user', [AuthController::class, 'me'])->name('user');
+        Route::patch('user', [ProfileController::class, 'update'])->name('user.update');
+        Route::put('user/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:6,1')->name('user.password');
+        Route::delete('user', [ProfileController::class, 'destroy'])->middleware('throttle:6,1')->name('user.destroy');
 
         Route::get('dashboard', DashboardController::class)->name('dashboard');
         Route::get('insights', InsightController::class)->name('insights');

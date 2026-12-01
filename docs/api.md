@@ -106,3 +106,14 @@ Budget fields: `id, category_id, name, color, limit, spent, remaining, percent, 
 `frequency`: `weekly`, `monthly`, `yearly`. Type, frequency and start date cannot be edited.
 A start date today or earlier creates the missed transactions immediately.
 Status is `Active`, `Paused` or `Ended`. Resuming an ended schedule returns 422 until `ends_on` is changed.
+
+## Account settings
+
+| Method | Path | Body | Result |
+| --- | --- | --- | --- |
+| PATCH | `/user` | `name, email` | `{ data: { id, name, email } }` |
+| PUT | `/user/password` | `current_password, password, password_confirmation` | `{ message }`, signs out the user's other devices |
+| DELETE | `/user` | `password` | 204, permanently deletes the account and all its data |
+
+Password change and account deletion are limited to 6 attempts per minute.
+Deleting an account cannot be undone; the app must ask the user to confirm.
