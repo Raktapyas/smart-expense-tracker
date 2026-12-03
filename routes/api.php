@@ -27,7 +27,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('dashboard', DashboardController::class)->name('dashboard');
         Route::get('insights', InsightController::class)->name('insights');
 
-        Route::get('categories', CategoryController::class)->name('categories');
+        Route::apiResource('categories', CategoryController::class)->except(['show']);
         Route::get('categorise', CategorySuggestionController::class)->name('categorise');
 
         Route::patch('accounts/{account}/archive', [AccountController::class, 'archive'])->name('accounts.archive');

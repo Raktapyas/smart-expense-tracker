@@ -7,6 +7,7 @@
         ['Budgets', 'budgets.index', 'pie-chart'],
         ['Recurring', 'recurring.index', 'repeat'],
         ['Insights', 'insights.index', 'bar-chart'],
+        ['Categories', 'categories.index', 'tag'],
         ['Smart rules', 'rules.index', 'sparkles'],
         ['Settings', 'settings.edit', 'user'],
     ];

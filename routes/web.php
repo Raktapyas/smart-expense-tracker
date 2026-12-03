@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryRuleController;
 use App\Http\Controllers\CategorySuggestionController;
 use App\Http\Controllers\DashboardController;
@@ -30,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/accounts/{account}/archive', [AccountController::class, 'archive'])->name('accounts.archive');
     Route::resource('transactions', TransactionController::class)->except(['show']);
     Route::resource('budgets', BudgetController::class)->except(['show']);
+    Route::resource('categories', CategoryController::class)->except(['show']);
     Route::get('/categorise', CategorySuggestionController::class)
         ->middleware('throttle:60,1')->name('categorise');
     Route::resource('rules', CategoryRuleController::class)->only(['index', 'store', 'destroy']);

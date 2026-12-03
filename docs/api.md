@@ -117,3 +117,18 @@ Status is `Active`, `Paused` or `Ended`. Resuming an ended schedule returns 422 
 
 Password change and account deletion are limited to 6 attempts per minute.
 Deleting an account cannot be undone; the app must ask the user to confirm.
+
+## Custom categories
+
+`GET /categories` now also returns `usage` for each category: `{ transactions, budgets, rules, recurring }`, counting only the
+signed-in user's own records.
+
+| Method | Path | Body | Result |
+| --- | --- | --- | --- |
+| POST | `/categories` | `name, type (income\|expense), color?` | 201 `{ data }` |
+| PUT | `/categories/{id}` | `name, color?` (the type cannot change) | `{ data }` |
+| DELETE | `/categories/{id}` | | 204 |
+
+Built-in categories (`is_custom: false`) and other users' categories cannot be changed (403). A name must be unique within
+its type, ignoring case, across built-in and own categories. Deleting a category leaves its transactions and recurring
+schedules uncategorised and deletes the budgets and smart rules that pointed at it; the app should warn using `usage`.

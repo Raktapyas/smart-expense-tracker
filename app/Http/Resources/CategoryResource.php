@@ -17,6 +17,12 @@ class CategoryResource extends JsonResource
             'icon' => $this->icon,
             'parent_id' => $this->parent_id,
             'is_custom' => $this->user_id !== null,
+            'usage' => $this->when(isset($this->transactions_count), fn () => [
+                'transactions' => (int) $this->transactions_count,
+                'budgets' => (int) $this->budgets_count,
+                'rules' => (int) $this->rules_count,
+                'recurring' => (int) $this->recurring_count,
+            ]),
         ];
     }
 }
